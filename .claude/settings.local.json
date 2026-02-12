@@ -3,7 +3,13 @@
     "allow": [
       "Bash(npx create-next-app@latest:*)",
       "Bash(npm install:*)",
-      "Bash(npm run build:*)"
+      "Bash(npm run build:*)",
+      "WebFetch(domain:studioclasses.artstudentsleague.org)",
+      "Bash(npx supabase snippets --help:*)",
+      "Bash(curl -s -X POST \"https://api.supabase.com/v1/projects/ddavnmkqhtnkcxvfghrs/database/query\" -H \"Authorization: Bearer sbp_d4a6ed6075a35ae09d8112df94c01edcca09c42d\" -H \"Content-Type: application/json\" -d \"{\"\"query\"\": \"\"SELECT 1 as test\"\"}\")",
+      "Bash(node -e:*)",
+      "Bash(curl -s -X POST \"https://api.supabase.com/v1/projects/ddavnmkqhtnkcxvfghrs/database/query\" -H \"Authorization: Bearer sbp_d4a6ed6075a35ae09d8112df94c01edcca09c42d\" -H \"Content-Type: application/json\" -d @_tmp_payload.json)",
+      "Bash(curl -s -X POST \"https://api.supabase.com/v1/projects/ddavnmkqhtnkcxvfghrs/database/query\" -H \"Authorization: Bearer sbp_d4a6ed6075a35ae09d8112df94c01edcca09c42d\" -H \"Content-Type: application/json\" -d \"{\"\"query\"\": \"\"INSERT INTO storage.buckets \\(id, name, public\\) VALUES \\(''cast-images'', ''cast-images'', true\\), \\(''gallery-images'', ''gallery-images'', true\\) ON CONFLICT \\(id\\) DO NOTHING;\"\"}\")"
     ]
   }
 }

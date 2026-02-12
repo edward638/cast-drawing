@@ -3,11 +3,11 @@
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import Link from "next/link";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isSignUp, setIsSignUp] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const router = useRouter();
@@ -18,9 +18,10 @@ export default function LoginPage() {
     setError(null);
     setLoading(true);
 
-    const { error } = isSignUp
-      ? await supabase.auth.signUp({ email, password })
-      : await supabase.auth.signInWithPassword({ email, password });
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
 
     if (error) {
       setError(error.message);
@@ -28,26 +29,20 @@ export default function LoginPage() {
       return;
     }
 
-    if (isSignUp) {
-      setError("Check your email to confirm your account.");
-      setLoading(false);
-      return;
-    }
-
-    router.push("/");
+    router.push("/admin");
     router.refresh();
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50">
+    <div className="flex min-h-screen items-center justify-center bg-[#FFFBF0]">
       <div className="w-full max-w-sm space-y-6 rounded-lg bg-white p-8 shadow">
-        <h1 className="text-center text-2xl font-bold text-gray-900">
-          {isSignUp ? "Create Account" : "Sign In"}
+        <h1 className="text-center text-2xl font-bold text-[#2C2824]">
+          Admin Sign In
         </h1>
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="email" className="block text-sm font-medium text-[#6B6560]">
               Email
             </label>
             <input
@@ -56,12 +51,12 @@ export default function LoginPage() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-[#2C2824] shadow-sm focus:border-[#8B6914] focus:outline-none focus:ring-1 focus:ring-[#8B6914]"
             />
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-gray-700">
+            <label htmlFor="password" className="block text-sm font-medium text-[#6B6560]">
               Password
             </label>
             <input
@@ -71,7 +66,7 @@ export default function LoginPage() {
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-gray-900 shadow-sm focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500"
+              className="mt-1 block w-full rounded border border-gray-300 px-3 py-2 text-[#2C2824] shadow-sm focus:border-[#8B6914] focus:outline-none focus:ring-1 focus:ring-[#8B6914]"
             />
           </div>
 
@@ -82,24 +77,16 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded bg-blue-600 px-4 py-2 text-white font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50"
+            className="w-full rounded bg-[#2C2824] px-4 py-2 text-white font-medium hover:bg-[#3d3832] focus:outline-none focus:ring-2 focus:ring-[#8B6914] focus:ring-offset-2 disabled:opacity-50"
           >
-            {loading ? "Loading..." : isSignUp ? "Sign Up" : "Sign In"}
+            {loading ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
-        <p className="text-center text-sm text-gray-600">
-          {isSignUp ? "Already have an account?" : "Don't have an account?"}{" "}
-          <button
-            type="button"
-            onClick={() => {
-              setIsSignUp(!isSignUp);
-              setError(null);
-            }}
-            className="font-medium text-blue-600 hover:text-blue-500"
-          >
-            {isSignUp ? "Sign In" : "Sign Up"}
-          </button>
+        <p className="text-center text-sm text-[#6B6560]">
+          <Link href="/" className="font-medium text-[#8B6914] hover:text-[#6d5310]">
+            Back to site
+          </Link>
         </p>
       </div>
     </div>
