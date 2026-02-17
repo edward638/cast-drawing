@@ -15,7 +15,7 @@ export default function RoomMap({ entries, layouts }: RoomMapProps) {
   }
 
   return (
-    <div className="relative aspect-[4/3] w-full rounded-lg border border-[#e8e0d4] bg-white">
+    <div className="relative aspect-square min-h-[500px] w-full rounded-lg border border-[#e8e0d4] bg-white">
       {/* Wall labels */}
       <span className="absolute top-1.5 left-1/2 -translate-x-1/2 text-xs font-medium uppercase tracking-wider text-[#c4bdb4]">
         North Wall
